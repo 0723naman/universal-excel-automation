@@ -1,3 +1,5 @@
+[![CI](https://github.com/0723naman/universal-excel-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/0723naman/universal-excel-automation/actions) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 # 📊 Universal Excel Automation — *Ultimate Auto Mode*
 
 **A fully automated, intelligent Excel analysis engine that works with *any* Excel file — from *any* department — with *zero configuration*.**
@@ -58,79 +60,37 @@ All handled automatically.
 ---
 
 # 📁 Project Structure
-
 ```
-universal_excel_automation/
-│
-├── data/                     # Put your raw Excel files here
-│   ├── sample_sales.xlsx
-│   └── sample_students.xlsx
-│
-├── reports/                  # Auto-generated reports appear here
-│   ├── sample_sales_report.xlsx
-│   └── sample_students_report.xlsx
-│
-├── src/
-│   └── generate_universal_report.py  # Main engine
-│
-├── README.md
-└── EXPLANATION.md
+universal-excel-automation/
+├── src/universal_excel_automation/   # package (core.py engine, cli.py)
+├── tests/                            # pytest suite
+├── data/                             # sample input workbooks
+├── .github/                          # CI, issue and PR templates
+├── pyproject.toml
+└── LICENSE
 ```
 
----
-
-# 🛠️ Installation
-
-### **1. Clone the repository**
-
+🛠️ Installation
 ```bash
+pip install universal-excel-automation        # once published on PyPI
+# or from source:
 git clone https://github.com/0723naman/universal-excel-automation.git
 cd universal-excel-automation
+pip install -e ".[dev]"
 ```
 
-### **2. Create virtual environment**
-
-**Windows PowerShell**
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-**macOS/Linux**
-
+▶️ Usage
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+uxa --input data/sample_sales.xlsx              # one file -> reports/sample_sales_report.xlsx
+uxa                                             # every .xlsx in ./data
+uxa -i book.xlsx -o out/summary.xlsx            # custom output path
+```
+```python
+from universal_excel_automation import generate_report
+generate_report("data/sample_sales.xlsx", "report.xlsx")
 ```
 
-### **3. Install required packages**
-
-```bash
-pip install pandas openpyxl
-```
-
----
-
-# ▶️ Usage
-
-### **Option 1 — Process all Excel files inside `/data`**
-
-```bash
-python src/generate_universal_report.py
-```
-
-### **Option 2 — Process a specific Excel file**
-
-```bash
-python src/generate_universal_report.py --input data/sample_sales.xlsx
-```
-
-Reports will appear in the `/reports` folder automatically.
-
----
-
-# 📈 Example Output Sheets
+📈 Example Output Sheets
 
 Each generated report includes:
 
@@ -216,7 +176,7 @@ For major changes, open an issue first to discuss your idea.
 
 # 📜 License
 
-MIT License (can be changed if you prefer another)
+[MIT](LICENSE)
 
 ---
 

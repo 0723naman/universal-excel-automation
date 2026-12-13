@@ -7,7 +7,7 @@ name = "universal-excel-automation"
 version = "0.1.0"
 description = "Zero-config Excel analysis: auto-detects schema and generates multi-sheet analytical reports (pandas + openpyxl)."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Naman Raj Yadav" }]
 keywords = ["excel", "pandas", "openpyxl", "automation", "report", "data-analysis"]
